@@ -46,66 +46,70 @@ public class BootStrapData implements CommandLineRunner {
         }
 
         Set<InhousePart> sampleParts = new HashSet<>();
-        Set<Product> sampleProducts = new HashSet<Product>();
+        Set<Product> sampleProducts = new HashSet<>();
 
-        InhousePart o1 = new InhousePart();
-        o1.setName("Shimano Deore Derailleur");
-        o1.setInv(12);
-        o1.setPrice(70.0);
-        o1.setId(1);
-        o1.setMax_inv(100);
-        o1.setMin_inv(1);
+        InhousePart p1 = new InhousePart();
+        p1.setName("Intel Core i7-12700K CPU");
+        p1.setInv(25);
+        p1.setPrice(320.0);
+        p1.setId(1);
+        p1.setMax_inv(100);
+        p1.setMin_inv(1);
 
-        InhousePart o2 = new InhousePart();
-        o2.setName("SRAM GX Chain");
-        o2.setInv(15);
-        o2.setPrice(50.0);
-        o2.setId(2);
-        o2.setMax_inv(100);
-        o2.setMin_inv(1);
+        InhousePart p2 = new InhousePart();
+        p2.setName("NVIDIA RTX 4070 GPU");
+        p2.setInv(15);
+        p2.setPrice(599.0);
+        p2.setId(2);
+        p2.setMax_inv(100);
+        p2.setMin_inv(1);
 
-        InhousePart o3 = new InhousePart();
-        o3.setName("Campagnolo Crankset");
-        o3.setInv(8);
-        o3.setPrice(120.0);
-        o3.setId(3);
-        o3.setMax_inv(100);
-        o3.setMin_inv(1);
+        InhousePart p3 = new InhousePart();
+        p3.setName("Corsair Vengeance 16GB RAM");
+        p3.setInv(40);
+        p3.setPrice(75.0);
+        p3.setId(3);
+        p3.setMax_inv(100);
+        p3.setMin_inv(1);
 
-        InhousePart o4 = new InhousePart();
-        o4.setName("Shimano Ultegra Cassette");
-        o4.setInv(20);
-        o4.setPrice(80.0);
-        o4.setId(4);
-        o4.setMax_inv(100);
-        o4.setMin_inv(1);
+        InhousePart p4 = new InhousePart();
+        p4.setName("Samsung 980 Pro 1TB SSD");
+        p4.setInv(30);
+        p4.setPrice(120.0);
+        p4.setId(4);
+        p4.setMax_inv(100);
+        p4.setMin_inv(1);
 
-        InhousePart o5 = new InhousePart();
-        o5.setName("FSA Handlebar");
-        o5.setInv(10);
-        o5.setPrice(45.0);
-        o5.setId(5);
-        o5.setMax_inv(100);
-        o5.setMin_inv(1);
+        InhousePart p5 = new InhousePart();
+        p5.setName("ASUS ROG Strix Motherboard");
+        p5.setInv(12);
+        p5.setPrice(250.0);
+        p5.setId(5);
+        p5.setMax_inv(100);
+        p5.setMin_inv(1);
 
-        Product bicycle1 = new Product(1,"Trek Domane SL 6 (Road Bike)", 3500.0, 12);
-        Product bicycle2 = new Product(2,"Specialized Stumpjumper (Mountain Bike)", 4000.0, 12);
-        Product bicycle3 = new Product(3,"Giant Escape 3 (Hybrid Bike)", 500.0, 14);
-        Product bicycle4 = new Product(4,"Schwinn Cruiser (Cruiser Bike)", 3000.0, 19);
-        Product bicycle5 = new Product(5,"Redline Proline (BMX Bike)", 400.0, 10);
+// Prebuilt Computers as Products
+        Product computer1 = new Product(1,"Dell XPS 15 Laptop", 1800.0, 10);
+        Product computer2 = new Product(2,"HP Omen Gaming Desktop", 2200.0, 8);
+        Product computer3 = new Product(3,"Lenovo ThinkPad X1 Carbon", 1600.0, 15);
+        Product computer4 = new Product(4,"Apple MacBook Pro 14", 2500.0, 12);
+        Product computer5 = new Product(5,"Custom Gaming PC (RTX 4070 + i7)", 2000.0, 6);
 
-        sampleProducts.add(bicycle1);
-        sampleProducts.add(bicycle2);
-        sampleProducts.add(bicycle3);
-        sampleProducts.add(bicycle4);
-        sampleProducts.add(bicycle5);
+// Add to sets
+        sampleProducts.add(computer1);
+        sampleProducts.add(computer2);
+        sampleProducts.add(computer3);
+        sampleProducts.add(computer4);
+        sampleProducts.add(computer5);
 
-        sampleParts.add(o1);
-        sampleParts.add(o2);
-        sampleParts.add(o3);
-        sampleParts.add(o4);
-        sampleParts.add(o5);
+        sampleParts.add(p1);
+        sampleParts.add(p2);
+        sampleParts.add(p3);
+        sampleParts.add(p4);
+        sampleParts.add(p5);
+
         System.out.println("Set: " + sampleProducts);
+
 
         if (partRepository.count() == 0 && productRepository.count() == 0) {
             for (Product product : sampleProducts) {
