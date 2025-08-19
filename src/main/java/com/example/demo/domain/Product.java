@@ -47,6 +47,10 @@ public class Product implements Serializable {
         this.inv = inv;
     }
 
+    public void multiProduct() {
+        this.setName(this.getName() + " (multi)");
+    }
+
     public long getId() {
         return id;
     }

@@ -186,7 +186,78 @@ Added the following code to BootStrapData.java in com/example/demo/bootstrap in 
         System.out.println(partRepository.findAll());
 ```
 
+Part.java lines 53-55 and Product.java 50-52:
+```
+public void multiProduct() {
+    this.setName(this.getName() + " (multi)");
+}
+```
 
+
+AddProductController lines 93-107:
+```
+for (Product thing : listProducts) {
+   if (thing.getName().equals(product.getName())) {
+       verify = true;
+        } else {
+            verify = false;
+        }
+   }
+
+   if (verify) {
+      product.multiProduct();
+      listProducts.add(product);
+   } else {
+      listProducts.add(product);
+   }
+```
+
+AddProductController.java lines 19-20 and AddOutsourcedPartController.java 21-22 and AddInhousePartController.java 20-12:
+```
+import java.util.HashSet;
+import java.util.Set;
+```
+AddProductController lines 35-36 and AddOutsourcedPartController 34-35 and AddInhousePartController.java 32-33:
+```
+private Set<Part> listParts = new HashSet<>();
+private boolean verify = false;
+```
+
+AddOutsourcedPartController lines 53-55:
+```
+for (Part thing : listParts) {
+    if (thing.getName().equals(part.getName())) {
+        verify = true;
+    } else {
+        verify = false;
+    }
+}
+
+if (verify) {
+     part.multiPart();
+     listParts.add(part);
+} else {
+     listParts.add(part);
+}
+```
+
+AddInhousePartController.java lines 51-64:
+```
+for (Part thing : listParts) {
+    if (thing.getName().equals(part.getName())) {
+        verify = true;
+    } else {
+        verify = false;
+    }
+}
+
+if (verify) {
+    part.multiPart();
+    listParts.add(part);
+} else {
+    listParts.add(part);
+}
+```
 Note: Make sure the sample inventory is added only when both the part and product lists are empty. When adding the sample inventory appropriate for the store, the inventory is stored in a set so duplicate items cannot be added to your products. When duplicate items are added, make a “multi-pack” part.
 
 

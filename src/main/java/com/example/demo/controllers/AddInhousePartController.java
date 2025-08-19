@@ -17,7 +17,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.validation.Valid;
-
+import java.util.HashSet;
+import java.util.Set;
 /**
  *
  *
@@ -28,7 +29,8 @@ import javax.validation.Valid;
 public class AddInhousePartController{
     @Autowired
     private ApplicationContext context;
-
+    private Set<Part> listParts = new HashSet<>();
+    private boolean verify = false;
     @GetMapping("/showFormAddInPart")
     public String showFormAddInhousePart(Model theModel){
         InhousePart inhousepart=new InhousePart();
@@ -46,6 +48,21 @@ public class AddInhousePartController{
         InhousePartService repo=context.getBean(InhousePartServiceImpl.class);
         InhousePart ip=repo.findById((int)part.getId());
         if(ip!=null)part.setProducts(ip.getProducts());
+            for (Part thing : listParts) {
+                if (thing.getName().equals(part.getName())) {
+                    verify = true;
+                } else {
+                    verify = false;
+                }
+            }
+
+            if (verify) {
+                part.multiPart();
+                listParts.add(part);
+            } else {
+                listParts.add(part);
+            }
+
             repo.save(part);
 
         return "confirmationaddpart";}

@@ -50,6 +50,10 @@ public abstract class Part implements Serializable {
         this.inv = inv;
     }
 
+    public void multiProduct() {
+        this.setName(this.getName() + " (multi)");
+    }
+
     public long getId() {
         return id;
     }
@@ -107,4 +111,9 @@ public abstract class Part implements Serializable {
     public int hashCode() {
         return (int) (id ^ (id >>> 32));
     }
+
+    public void multiPart() {
+        this.setName(this.getName() + " (multi)");
+    }
+
 }
