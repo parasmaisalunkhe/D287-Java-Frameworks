@@ -108,7 +108,7 @@ public class AboutPageController {
 
 E.  Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.
 
-Added the following code to BootStrapData.java in com/example/demo/bootstrap in the run() function lines 43-111
+* Added the following code to BootStrapData.java in com/example/demo/bootstrap in the run() function lines 43-111
 
 ```
         List<OutsourcedPart> outsourcedParts = (List<OutsourcedPart>) outsourcedPartRepository.findAll();
@@ -186,7 +186,7 @@ Added the following code to BootStrapData.java in com/example/demo/bootstrap in 
         System.out.println(partRepository.findAll());
 ```
 
-Part.java lines 53-55 and Product.java 50-52:
+* Part.java lines 53-55 and Product.java 50-52:
 ```
 public void multiProduct() {
     this.setName(this.getName() + " (multi)");
@@ -194,7 +194,7 @@ public void multiProduct() {
 ```
 
 
-AddProductController lines 93-107:
+* AddProductController lines 93-107:
 ```
 for (Product thing : listProducts) {
    if (thing.getName().equals(product.getName())) {
@@ -212,18 +212,18 @@ for (Product thing : listProducts) {
    }
 ```
 
-AddProductController.java lines 19-20 and AddOutsourcedPartController.java 21-22 and AddInhousePartController.java 20-12:
+* AddProductController.java lines 19-20 and AddOutsourcedPartController.java 21-22 and AddInhousePartController.java 20-12:
 ```
 import java.util.HashSet;
 import java.util.Set;
 ```
-AddProductController lines 35-36 and AddOutsourcedPartController 34-35 and AddInhousePartController.java 32-33:
+* AddProductController lines 35-36 and AddOutsourcedPartController 34-35 and AddInhousePartController.java 32-33:
 ```
 private Set<Part> listParts = new HashSet<>();
 private boolean verify = false;
 ```
 
-AddOutsourcedPartController lines 53-55:
+* AddOutsourcedPartController lines 53-55:
 ```
 for (Part thing : listParts) {
     if (thing.getName().equals(part.getName())) {
@@ -241,7 +241,7 @@ if (verify) {
 }
 ```
 
-AddInhousePartController.java lines 51-64:
+* AddInhousePartController.java lines 51-64:
 ```
 for (Part thing : listParts) {
     if (thing.getName().equals(part.getName())) {
@@ -266,6 +266,55 @@ F.  Add a “Buy Now” button to your product list. Your “Buy Now” button m
 * The button should decrement the inventory of that product by one. It should not affect the inventory of any of the associated parts.
 *  Display a message that indicates the success or failure of a purchase.
 
+* Create a new HTML file confimationbuynow.html in templates directory with the following code:
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmation Buy Now</title>
+</head>
+<body>
+<h1>Classic Auto Store</h1>
+    <p>Congratulations! Your purchase was successful.</p>
+    <a href="http://localhost:8080">Back to the Main Screen</a>
+</body>
+</html>
+```
+
+* Create a new HTML file unsuccessfulbuynow.html in templates directory with the following code: 
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Unsuccessful Buy Now</title>
+</head>
+<body>
+<h1>Classic Auto Store</h1>
+    <p>You did not successfully buy this product because its inventory is 0.</p>
+    <a href="http://localhost:8080">Back to the Main Screen</a>
+</body>
+</html>
+```
+
+* Line 83 im mainscreen.html add ```<a th:href="@{/decrementProduct(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3">Buy Now</a>```
+* AddProductController.java 130-142:
+```
+@GetMapping("/decrementProduct")
+public String decrementProduct(@RequestParam("productID") int theId, Model theModel) {
+    ProductService repo = context.getBean(ProductServiceImpl.class);
+    Product product3 = repo.findById(theId);
+    int inv = product3.getInv();
+    if (inv > 0) {
+        product3.setInv(inv - 1);
+        repo.save(product3);
+        return "confirmationbuynow";
+    } else {
+        return "unsuccessfulbuynow";
+    }
+}
+```
 
 G.  Modify the parts to track maximum and minimum inventory by doing the following:
 *  Add additional fields to the part entity for maximum and minimum inventory.

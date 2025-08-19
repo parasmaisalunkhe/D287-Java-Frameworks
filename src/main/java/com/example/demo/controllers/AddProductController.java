@@ -127,6 +127,19 @@ public class AddProductController {
         //send over to our form
         return "productForm";
     }
+    @GetMapping("/decrementProduct")
+    public String decrementProduct(@RequestParam("productID") int theId, Model theModel) {
+        ProductService repo = context.getBean(ProductServiceImpl.class);
+        Product product3 = repo.findById(theId);
+        int inv = product3.getInv();
+        if (inv > 0) {
+            product3.setInv(inv - 1);
+            repo.save(product3);
+            return "confirmationbuynow";
+        } else {
+            return "unsuccessfulbuynow";
+        }
+    }
 
     @GetMapping("/deleteproduct")
     public String deleteProduct(@RequestParam("productID") int theId, Model theModel) {
