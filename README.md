@@ -323,7 +323,108 @@ G.  Modify the parts to track maximum and minimum inventory by doing the followi
 *  Rename the file the persistent storage is saved to.
 *  Modify the code to enforce that the inventory is between or at the minimum and maximum value.
 
+* Created ValidMinMax with the following code:
+```
+package com.example.demo.validators;
 
+import javax.validation.Constraint;
+import javax.validation.Payload;
+import java.lang.annotation.*;
+
+@Constraint(validatedBy = {MinMaxValidator.class})
+@Target({ElementType.TYPE})
+@Retention(RetentionPolicy.RUNTIME)
+public @interface ValidMinMax {
+    String message() default "Inventory must be between min and max";
+    Class<?> [] groups() default {};
+    Class<? extends Payload> [] payload() default {};
+}
+```
+
+* Created MinMaxValidator with the following code:
+```
+package com.example.demo.validators;
+
+import com.example.demo.domain.Part;
+import org.springframework.beans.BeanWrapperImpl;
+
+import javax.validation.ConstraintValidator;
+import javax.validation.ConstraintValidatorContext;
+
+public class MinMaxValidator implements ConstraintValidator<ValidMinMax, Part> {
+
+
+    @Override
+    public void initialize(ValidMinMax constraintAnnotation) {
+        ConstraintValidator.super.initialize(constraintAnnotation);
+    }
+
+
+    @Override
+    public boolean isValid(Part part, ConstraintValidatorContext constraintValidatorContext) {
+        constraintValidatorContext.disableDefaultConstraintViolation();
+
+        return constraintMin(part, constraintValidatorContext) && constraintMax(part, constraintValidatorContext);
+    }
+
+    //validates whether inventory is greater than the minimum
+    public boolean constraintMin(Part part, ConstraintValidatorContext constraintValidatorContext) {
+        if (part.getInv() < part.getMin_inv()) {
+            constraintValidatorContext.buildConstraintViolationWithTemplate("Inventory must be greater than min.").addConstraintViolation();
+            return false;
+        }
+        return true;
+    }
+
+    //validates whether inventory is less than the maximum
+    public boolean constraintMax(Part part, ConstraintValidatorContext constraintValidatorContext) {
+        if (part.getInv() > part.getMax_inv()) {
+            constraintValidatorContext.buildConstraintViolationWithTemplate("Inventory must be less than max.").addConstraintViolation();
+            return false;
+        }
+        return true;
+    }
+}
+```
+
+* Added this on lines 24-26 of InhousePartForm.html and OutsourcedPartForm.html:
+```
+<p>Max Inv: <input type="text" th:field="*{max_inv}" placeholder="Max Inventory" class="form-control mb-4 col-4"/></p>
+
+<p>Min Inv: <input type="text" th:field="*{min_inv}" placeholder="Min Inventory" class="form-control mb-4 col-4"/></p>
+```
+
+* Added this on lines 38-39 of mainscreen.html:
+```
+<th>Max Inventory</th>
+<th>Min Inventory</th>
+```
+* Added this on lines 48-49 of mainscreen.html:
+```
+<td th:text="${tempPart.max_inv}">1</td>
+<td th:text="${tempPart.min_inv}">1</td>
+```
+
+* Modified Line 6 of application.properties:
+```spring.datasource.url=jdbc:h2:file:~/classic-auto-store```
+* Added the following methods to Part.java:
+```
+public int getMax_inv() {
+    return max_inv;
+}
+
+public void setMax_inv(int max_inv) {
+    this.max_inv = max_inv;
+}
+
+public int getMin_inv() {
+    return min_inv;
+}
+
+public void setMin_inv(int min_inv) {
+    this.min_inv = min_inv;
+}
+```
 H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:
 *  Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.
 *  Display error messages for low inventory when adding and updating products lowers the part inventory below the minimum.
