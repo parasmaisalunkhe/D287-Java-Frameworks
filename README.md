@@ -33,7 +33,78 @@ Note: Do not remove any elements that were included in the screen. You may add a
 
 D.  Add an “About” page to the application to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.
 
-
+* Created new aboutpage.html
+```
+    <!DOCTYPE html>
+      <html lang="en" xmlns:th="http://www.thymeleaf.org">
+      <head>
+          <meta charset="UTF-8">
+    
+          <!-- Required meta tags -->
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+          <!-- Bootstrap CSS -->
+          <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
+                integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
+                crossorigin="anonymous">
+    
+          <title>About Us</title>
+      </head>
+      <body>
+    
+      <!-- Header -->
+      <header class="bg-dark text-white text-center py-5">
+          <h1>Welcome to Velocity Bicycle Shop</h1>
+          <p class="lead">Your trusted local bike shop since 1995</p>
+      </header>
+    
+      <!-- About Section -->
+      <section class="container my-5">
+          <div class="row justify-content-center">
+              <div class="col-md-10">
+                  <h2>About Us</h2>
+                  <p>
+                      At <strong>Velocity Bicycle Shop</strong>, we believe that every ride should be smooth, safe, and enjoyable.
+                      Since opening our doors in 1995, we’ve proudly served our community by offering high-quality bicycles,
+                      expert repairs, and friendly advice for riders of all levels.
+                  </p>
+                  <p>
+                      Whether you’re a daily commuter, a weekend explorer, or a competitive cyclist, our team of passionate
+                      riders is here to help you find the perfect bike and keep it running at its best. We carry top brands,
+                      offer custom fittings, and provide full-service repairs in our professional workshop.
+                  </p>
+                  <p class="fw-bold">Come ride with us and experience the joy of cycling!</p>
+              </div>
+          </div>
+      </section>
+    
+      <!-- Footer -->
+      <footer class="bg-light text-center py-4">
+          <a th:href="@{/mainscreen}" class="btn btn-primary btn-sm mb-3">Home Page</a>
+          <p class="mb-0">&copy; 2025 Velocity Bicycle Shop. All rights reserved.</p>
+      </footer>
+    
+      </body>
+      </html>
+```
+* Created a new Controller Page:
+```
+package com.example.demo.controllers;  
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+@Controller
+public class AboutPageController {
+    @GetMapping("/aboutpage.html")
+    public String showAboutPagePart(){
+        return "aboutpage.html";
+    }
+}
+```
+* Added Button link in aboutpage.html to mainscreen.html on line 47
+```<a th:href="@{/mainscreen}" class="btn btn-primary btn-sm mb-3">Home Page</a>```
+* Added Buttun link in mainscreen.html to aboutpage.html on line 89
+```<a th:href="@{/aboutpage.html}" class="btn btn-primary btn-sm mb-3">About Page</a>```
 E.  Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.
 
 
