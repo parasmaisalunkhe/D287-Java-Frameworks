@@ -18,7 +18,6 @@ public class MinMaxValidator implements ConstraintValidator<ValidMinMax, Part> {
     @Override
     public boolean isValid(Part part, ConstraintValidatorContext constraintValidatorContext) {
         constraintValidatorContext.disableDefaultConstraintViolation();
-
         return constraintMin(part, constraintValidatorContext) && constraintMax(part, constraintValidatorContext);
     }
 

@@ -36,57 +36,102 @@ D.  Add an “About” page to the application to describe your chosen customer�
 * Created new aboutpage.html
 ```
     <!DOCTYPE html>
-      <html lang="en" xmlns:th="http://www.thymeleaf.org">
-      <head>
-          <meta charset="UTF-8">
+    <html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
     
-          <!-- Required meta tags -->
-          <meta charset="utf-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- Required meta tags -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
     
-          <!-- Bootstrap CSS -->
-          <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
-                integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
-                crossorigin="anonymous">
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
+              integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
     
-          <title>About Us</title>
-      </head>
-      <body>
+        <title>Velocity Computer Shop</title>
+    </head>
+    <body>
     
-      <!-- Header -->
-      <header class="bg-dark text-white text-center py-5">
-          <h1>Welcome to Velocity Bicycle Shop</h1>
-          <p class="lead">Your trusted local bike shop since 1995</p>
-      </header>
-    
-      <!-- About Section -->
-      <section class="container my-5">
-          <div class="row justify-content-center">
-              <div class="col-md-10">
-                  <h2>About Us</h2>
-                  <p>
-                      At <strong>Velocity Bicycle Shop</strong>, we believe that every ride should be smooth, safe, and enjoyable.
-                      Since opening our doors in 1995, we’ve proudly served our community by offering high-quality bicycles,
-                      expert repairs, and friendly advice for riders of all levels.
-                  </p>
-                  <p>
-                      Whether you’re a daily commuter, a weekend explorer, or a competitive cyclist, our team of passionate
-                      riders is here to help you find the perfect bike and keep it running at its best. We carry top brands,
-                      offer custom fittings, and provide full-service repairs in our professional workshop.
-                  </p>
-                  <p class="fw-bold">Come ride with us and experience the joy of cycling!</p>
-              </div>
-          </div>
-      </section>
-    
-      <!-- Footer -->
-      <footer class="bg-light text-center py-4">
-          <a th:href="@{/mainscreen}" class="btn btn-primary btn-sm mb-3">Home Page</a>
-          <p class="mb-0">&copy; 2025 Velocity Bicycle Shop. All rights reserved.</p>
-      </footer>
-    
-      </body>
-      </html>
+    <div class="container">
+        <h1>Velocity Computer Shop</h1>
+        <hr>
+        <h2>Computer Parts</h2>
+        <form th:action="@{/mainscreen}">
+            Filter: <input type="text" name="partkeyword" id="partkeyword" size="50" th:value="${partkeyword}" required />
+            &nbsp;
+            <input type="submit" value="Search" />
+            &nbsp;
+            <input type="button" value="Clear" id="btnClearPart" onclick="clearSearch()" />
+        </form>
+        <br><br>
+        <a th:href="@{/showFormAddInPart}" class="btn btn-primary btn-sm mb-3">Add Inhouse Part</a>
+        <a th:href="@{/showFormAddOutPart}" class="btn btn-primary btn-sm mb-3">Add Outsourced Part</a>
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Inventory</th>
+                <th>Max Inventory</th>
+                <th>Min Inventory</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="tempPart : ${parts}">
+                <td th:text="${tempPart.name}">1</td>
+                <td th:text="${tempPart.price}">1</td>
+                <td th:text="${tempPart.inv}">1</td>
+                <td th:text="${tempPart.max_inv}">1</td>
+                <td th:text="${tempPart.min_inv}">1</td>
+                <td><a th:href="@{/showPartFormForUpdate(partID=${tempPart.id})}" class="btn btn-primary btn-sm mb-3">Update</a>
+                    <a th:href="@{/deletepart(partID=${tempPart.id})}" class="btn btn-primary btn-sm mb-3"
+                       onclick="if(!(confirm('Are you sure you want to delete this part?')))return false">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <h2>Velocity Computer Products</h2>
+        <form th:action="@{/mainscreen}">
+            Filter: <input type="text" name="productkeyword" id="productkeyword" size="50" th:value="${productkeyword}" required />
+            &nbsp;
+            <input type="submit" value="Search" />
+            &nbsp;
+            <input type="button" value="Clear" id="btnClearProduct" onclick="clearSearch()" />
+        </form>
+        <script type="text/javascript">
+            function clearSearch() {
+                window.location = "[[@{/}]]";
+            }
+        </script>
+        <br><br>
+        <a th:href="@{/showFormAddProduct}" class="btn btn-primary btn-sm mb-3">Add Product</a>
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Inventory</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="tempProduct : ${products}">
+                <td th:text="${tempProduct.name}">1</td>
+                <td th:text="${tempProduct.price}">1</td>
+                <td th:text="${tempProduct.inv}">1</td>
+                <td><a th:href="@{/showProductFormForUpdate(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3">Update</a>
+                    <a th:href="@{/decrementProduct(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3">Buy Now</a>
+                    <a th:href="@{/deleteproduct(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3"
+                       onclick="if(!(confirm('Are you sure you want to delete this product?')))return false">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <a th:href="@{/aboutpage.html}" class="btn btn-primary btn-sm mb-3">About Page</a>
+    </div>
+    </body>
+</html>
 ```
 * Created a new Controller Page:
 ```
@@ -117,56 +162,70 @@ E.  Add a sample inventory appropriate for your chosen store to the application.
         }
 
         Set<InhousePart> sampleParts = new HashSet<>();
-        Set<Product> sampleProducts = new HashSet<Product>();
-        
-        InhousePart o1 = new InhousePart();
-        o1.setName("Shimano Deore Derailleur");
-        o1.setInv(12);
-        o1.setPrice(70.0);
-        o1.setId(1);
-        
-        InhousePart o2 = new InhousePart();
-        o2.setName("SRAM GX Chain");
-        o2.setInv(15);
-        o2.setPrice(50.0);
-        o2.setId(2);
+        Set<Product> sampleProducts = new HashSet<>();
 
-        InhousePart o3 = new InhousePart();
-        o3.setName("Campagnolo Crankset");
-        o3.setInv(8);
-        o3.setPrice(120.0);
-        o3.setId(3);
+        InhousePart p1 = new InhousePart();
+        p1.setName("Intel Core i7-12700K CPU");
+        p1.setInv(25);
+        p1.setPrice(320.0);
+        p1.setId(1);
+        p1.setMax_inv(100);
+        p1.setMin_inv(1);
 
-        InhousePart o4 = new InhousePart();
-        o4.setName("Shimano Ultegra Cassette");
-        o4.setInv(20);
-        o4.setPrice(80.0);
-        o4.setId(4);
-        
-        InhousePart o5 = new InhousePart();
-        o5.setName("FSA Handlebar");
-        o5.setInv(10);
-        o5.setPrice(45.0);
-        o5.setId(5);
-        
-        Product bicycle1 = new Product(1,"Trek Domane SL 6 (Road Bike)", 3500.0, 12);
-        Product bicycle2 = new Product(2,"Specialized Stumpjumper (Mountain Bike)", 4000.0, 12);
-        Product bicycle3 = new Product(3,"Giant Escape 3 (Hybrid Bike)", 500.0, 14);
-        Product bicycle4 = new Product(4,"Schwinn Cruiser (Cruiser Bike)", 3000.0, 19);
-        Product bicycle5 = new Product(5,"Redline Proline (BMX Bike)", 400.0, 10);
-        
-        sampleProducts.add(bicycle1);
-        sampleProducts.add(bicycle2);
-        sampleProducts.add(bicycle3);
-        sampleProducts.add(bicycle4);
-        sampleProducts.add(bicycle5);
-        
-        sampleParts.add(o1);
-        sampleParts.add(o2);
-        sampleParts.add(o3);
-        sampleParts.add(o4);
-        sampleParts.add(o5);
+        InhousePart p2 = new InhousePart();
+        p2.setName("NVIDIA RTX 4070 GPU");
+        p2.setInv(15);
+        p2.setPrice(599.0);
+        p2.setId(2);
+        p2.setMax_inv(100);
+        p2.setMin_inv(1);
+
+        InhousePart p3 = new InhousePart();
+        p3.setName("Corsair Vengeance 16GB RAM");
+        p3.setInv(40);
+        p3.setPrice(75.0);
+        p3.setId(3);
+        p3.setMax_inv(100);
+        p3.setMin_inv(1);
+
+        InhousePart p4 = new InhousePart();
+        p4.setName("Samsung 980 Pro 1TB SSD");
+        p4.setInv(30);
+        p4.setPrice(120.0);
+        p4.setId(4);
+        p4.setMax_inv(100);
+        p4.setMin_inv(1);
+
+        InhousePart p5 = new InhousePart();
+        p5.setName("ASUS ROG Strix Motherboard");
+        p5.setInv(12);
+        p5.setPrice(250.0);
+        p5.setId(5);
+        p5.setMax_inv(100);
+        p5.setMin_inv(1);
+
+// Prebuilt Computers as Products
+        Product computer1 = new Product(1,"Dell XPS 15 Laptop", 1800.0, 10);
+        Product computer2 = new Product(2,"HP Omen Gaming Desktop", 2200.0, 8);
+        Product computer3 = new Product(3,"Lenovo ThinkPad X1 Carbon", 1600.0, 15);
+        Product computer4 = new Product(4,"Apple MacBook Pro 14", 2500.0, 12);
+        Product computer5 = new Product(5,"Custom Gaming PC (RTX 4070 + i7)", 2000.0, 6);
+
+// Add to sets
+        sampleProducts.add(computer1);
+        sampleProducts.add(computer2);
+        sampleProducts.add(computer3);
+        sampleProducts.add(computer4);
+        sampleProducts.add(computer5);
+
+        sampleParts.add(p1);
+        sampleParts.add(p2);
+        sampleParts.add(p3);
+        sampleParts.add(p4);
+        sampleParts.add(p5);
+
         System.out.println("Set: " + sampleProducts);
+
 
         if (partRepository.count() == 0 && productRepository.count() == 0) {
             for (Product product : sampleProducts) {
@@ -184,6 +243,7 @@ E.  Add a sample inventory appropriate for your chosen store to the application.
         System.out.println(productRepository.findAll());
         System.out.println("Number of Parts" + partRepository.count());
         System.out.println(partRepository.findAll());
+    }
 ```
 
 * Part.java lines 53-55 and Product.java 50-52:
@@ -275,7 +335,7 @@ F.  Add a “Buy Now” button to your product list. Your “Buy Now” button m
     <title>Confirmation Buy Now</title>
 </head>
 <body>
-<h1>Classic Auto Store</h1>
+<h1>Velocity Computer Store</h1>
     <p>Congratulations! Your purchase was successful.</p>
     <a href="http://localhost:8080">Back to the Main Screen</a>
 </body>
@@ -291,7 +351,7 @@ F.  Add a “Buy Now” button to your product list. Your “Buy Now” button m
     <title>Unsuccessful Buy Now</title>
 </head>
 <body>
-<h1>Classic Auto Store</h1>
+<h1>Velocity Computer Store</h1>
     <p>You did not successfully buy this product because its inventory is 0.</p>
     <a href="http://localhost:8080">Back to the Main Screen</a>
 </body>
@@ -383,7 +443,7 @@ H.  Add validation for between or at the maximum and minimum fields. The validat
 *  Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.
 *  Display error messages for low inventory when adding and updating products lowers the part inventory below the minimum.
 *  Display error messages when adding and updating parts if the inventory is greater than the maximum.
-* Created MinMaxValidator with the following code:
+1. Created MinMaxValidator with the following code:
 ```
 package com.example.demo.validators;
 
@@ -428,6 +488,8 @@ public class MinMaxValidator implements ConstraintValidator<ValidMinMax, Part> {
     }
 }
 ```
+2. Added the following line of code to Part.java on line 19:
+```@ValidMinMax```
 
 I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.
 
